@@ -10,6 +10,19 @@ newest first. Source files are in the repository root (Go, package `main`).
 
 ---
 
+## Android port status (2026-11-29; based on Windows v1.12)
+
+Windows reference: tag `v1.12`, commit `5d36b01`. Android: commit `4948c43`, preview [`v1.12-android.1`](https://github.com/infsofit/crocaun-android/releases/tag/v1.12-android.1); local and GitHub Actions builds passed (39 JVM tests, no failures). No Windows source files were changed for this Android release.
+
+- Android now sends and extracts the Windows-compatible `crocau-text.txt` sidecar. Android currently limits it to 256 KiB: larger sidecars are discarded with a warning while ordinary received files are retained. The inspected Windows sender has no corresponding size check and the receiver reads the sidecar without an explicit limit, so a larger Windows text payload is a user-visible Android/Windows mismatch. **Decision needed:** either agree on and enforce a shared 256 KiB limit in both clients, or change Android to accept larger text with bounded/streaming handling.
+- **Required Android follow-up for Windows 1.12 multi-instance discovery:** the current Android Croc scanner probes UDP `29008` only, and Android chat discovery probes UDP `29015` only. Windows can bind slots 0..9 (`base + 100*N`). Match Windows' scan plan while preserving Android's bounded subnet policy: query all 10 slots on broadcast targets and the first 4 slots per unicast target; deduplicate replies and connect using the actual port reported in each reply. The Android Croc/chat reply parsers already retain the advertised service port. A manual Croc address without a port still means slot 0 (`29009`); a higher relay slot needs `ip:port`.
+- Single-instance slot-0 traffic remains compatible. No Windows protocol change is requested for port slots; this is an Android discovery-porting gap. Verify on real devices against Windows slots 0 and 1+, including Wi-Fi and ZeroTier routes/firewall behavior.
+- Other Android updates in `v1.12-android.1`: encrypted last Send/Receive passwords, operation and cumulative logs, chat-history reopening with the original password, and clearer Receive outcomes. These are local UI/storage changes and do not change the Windows wire protocol.
+
+**Next Android gate:** implement and unit-test multi-slot Croc/chat discovery, then release the next Android preview after CI and test it against Windows single-instance and multi-instance peers. Resolve the text-size decision before describing text transfer as fully symmetric. Internet/Nostr chat and proxy parity remain later work.
+
+---
+
 ## 1.12 (2026-11-27) - port slots, auto-selected ports
 
 **Protocol: compatible extension, no packet format change.**
