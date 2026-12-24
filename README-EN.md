@@ -123,3 +123,7 @@ A small patch `patches/croc-v10.0.12-sendfile-race.patch` is applied to croc v10
 GitHub Actions (`.github/workflows/build.yml`): Go 1.20 (the last one that runs on Windows 7) builds `crocaun.exe` (croc v10.0.12 inside) for `windows/386`. On a Windows machine the following run: the self-test (relay, transfer of text/files/folders, short and long password, wrong password, relay rotation, compression and unpacking, protection against writing outside the folder, saving settings, SOCKS5/SOCKS4/HTTP proxies with authorization and automatic switching), the window test, the BAT test and a check of public relays.
 
 The croc license is MIT.
+
+## License
+
+Free **MIT** license (see [LICENSE](LICENSE)): anyone may copy, modify, use and redistribute the program and its source code, including in commercial projects, as long as the license text is kept. Third-party components and their licenses: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
